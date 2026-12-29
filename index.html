@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alicia Ann Chacko</title>
+<meta name="description" content="Research notes and documentation by Alicia Ann Chacko, MSc Neuropsychology.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#292a2d);--bar:light-dark(#f8f8f8,#252627);--ink:light-dark(#161209,#d6d6dc);--mute:light-dark(#71717a,#a3a3ad);--link:light-dark(#0b6e69,#5ccac1);--soft:light-dark(#f1f6f6,#333639);--line:light-dark(#e6e6e8,#404247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header{background:var(--bar);min-height:56px;padding:0 24px 0 max(24px,7.5vw);display:flex;flex-wrap:wrap;align-items:center;column-gap:20px}
+.name{font-size:24px;font-weight:700;margin-right:auto;line-height:56px}
+nav{display:flex;gap:20px}nav a{line-height:44px}nav a[aria-current]{font-weight:700}
+.tools{display:flex;border-left:1px solid var(--mute);height:20px;align-items:center;padding-left:6px}
+button{all:unset;box-sizing:border-box;width:40px;height:44px;display:grid;place-items:center;cursor:pointer}button:hover{color:var(--link)}button:focus-visible{outline:2px solid var(--link)}
+button svg{width:18px;height:18px}
+#find{width:100%;max-width:640px;margin:16px auto 0;padding:0 16px}#find input{width:100%;height:44px;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 12px}
+main{flex:1;width:100%;max-width:672px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:25.6px;line-height:1.4;margin:20px 0 20px;text-align:right;text-wrap:balance}
+h2{font-size:18.7px;margin:24px 0 12px}
+.row{display:flex;gap:16px;justify-content:space-between;padding:4px 0 4px 24px}
+.row time{color:var(--mute);flex:none;font-variant-numeric:tabular-nums}
+.when{color:var(--mute);text-align:right;margin:-16px 0 24px;font-size:14px}
+article p,article li{margin:0 0 12px}article ul,article ol{padding-left:22px}
+article h2{margin-top:28px}article h3{font-size:16px;margin:20px 0 8px}
+article a{color:var(--link);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--soft)}blockquote p:last-child{margin:0}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:14px;overflow-x:auto}pre code{padding:0;background:none;overflow-wrap:normal}
+.back{display:inline-block;margin-top:24px;color:var(--mute)}
+.home{text-align:center;padding-top:44px}.home svg{width:132px;height:132px}.home p{margin:20px 0 0}
+.home .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.none{color:var(--mute)}
+footer{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;padding:16px 24px;font-size:14px}
+footer small{white-space:nowrap;font-size:13px;color:var(--mute)}
+@media(max-width:640px){header{padding:0 16px}.name{font-size:21px;line-height:52px}nav{order:3;width:100%;justify-content:space-between;gap:8px;padding-bottom:4px}.tools{border:0;height:auto}footer{padding:16px;gap:4px;font-size:13px;grid-template-columns:1fr}footer span:last-child{display:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="name" href="#home">Alicia Ann Chacko</a>
+<nav aria-label="Main"><a href="#about">About me</a><a href="#research">Research</a><a href="#blog">Blog</a><a href="#faq">FAQ</a></nav>
+<div class="tools">
+<button id="sbtn" aria-label="Search" aria-expanded="false" aria-controls="find"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.6 12.6 18 18"/></svg></button>
+<button id="tbtn" aria-label="Switch light or dark"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<div id="find" hidden><input id="q" type="search" placeholder="Search titles or contents" aria-label="Search titles or contents"></div>
+<main id="main" tabindex="-1" style="outline:0"><p class="none">Loading</p></main>
+<footer><small>Inspired by <a href="https://rahulvenugopal.github.io/haveyoumetrahul/">Rahul Venugopal</a></small><span>© 2026 Alicia Ann Chacko</span><span></span></footer>
+<script>
+{
+// All words on the site live in content.json. To add a post, add one entry to "posts" there.
+const $=i=>document.getElementById(i),main=$('main'),root=document.documentElement;
+let C=null;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a)e.setAttribute(n,a[n]);e.append(...k);return e};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inline=s=>{const codes=[];s=esc(s).replace(/`([^`]+)`/g,(_,c)=>'\u0001'+(codes.push(c)-1)+'\u0001');
+ return s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|#[a-z0-9-]+)\)/gi,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\u0001(\d+)\u0001/g,(_,i)=>'<code>'+codes[i]+'</code>')};
+function md(src){const L=String(src||'').replace(/\r/g,'').split('\n');let h='',i=0;
+ while(i<L.length){const l=L[i];let m;
+  if(!l.trim()){i++;continue}
+  if(l.startsWith('```')){const b=[];i++;while(i<L.length&&!L[i].startsWith('```'))b.push(L[i++]);i++;h+='<pre><code>'+esc(b.join('\n'))+'</code></pre>';continue}
+  if(m=l.match(/^(#{1,4})\s+(.*)/)){const n=m[1].length<3?2:3;h+=`<h${n}>${inline(m[2])}</h${n}>`;i++;continue}
+  if(l.startsWith('>')){const b=[];while(i<L.length&&L[i].startsWith('>'))b.push(L[i++].replace(/^>\s?/,''));h+='<blockquote>'+md(b.join('\n'))+'</blockquote>';continue}
+  const li=/^\s*([-*]|\d+\.)\s+/;
+  if(li.test(l)){const t=/^\s*\d/.test(l)?'ol':'ul';h+=`<${t}>`;while(i<L.length&&li.test(L[i]))h+='<li>'+inline(L[i++].replace(li,''))+'</li>';h+=`</${t}>`;continue}
+  const b=[l];i++;while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|>|```)/.test(L[i])&&!li.test(L[i]))b.push(L[i++]);h+='<p>'+inline(b.join(' '))+'</p>'}
+ return h}
+const art=(title,body)=>{const a=el('article');a.innerHTML=md(body);return[el('h1',{},title),a]};
+function list(title,posts){const out=[el('h1',{},title)];let y='';
+ for(const p of [...posts].sort((a,b)=>b.date.localeCompare(a.date))){if(p.date.slice(0,4)!==y){y=p.date.slice(0,4);out.push(el('h2',{},y))}
+  out.push(el('div',{class:'row'},el('a',{href:'#post-'+p.slug},p.title),el('time',{datetime:p.date},p.date.slice(5))))}
+ if(!posts.length)out.push(el('p',{class:'none'},'The first post is on its way.'));return out}
+function home(){const d=el('div',{class:'home'});
+ d.innerHTML='<svg viewBox="0 0 132 132" role="img" aria-label="Alicia Ann Chacko"><circle cx="66" cy="66" r="64" style="fill:var(--soft)"/><text x="66" y="82" text-anchor="middle" font-size="44" font-weight="700" fill="currentColor">AAC</text></svg>';
+ d.append(el('p',{},C.tagline||''));
+ const l=el('p',{class:'links'});for(const x of C.links||[])if(/^https:\/\//.test(x.url))l.append(el('a',{href:x.url},x.label));if(l.childNodes.length)d.append(l);return[d]}
+function show(){if(!C)return;const h=location.hash.slice(1)||'home',q=$('q').value.trim().toLowerCase();let v,t='',tab=h;
+ if(q&&!$('find').hidden){v=list('Search',C.posts.filter(p=>(p.title+' '+p.body).toLowerCase().includes(q)));tab=''}
+ else if(h.startsWith('post-')){const p=C.posts.find(p=>'post-'+p.slug===h);
+  if(p){t=p.title;tab=p.section;const[a,b]=art(p.title,p.body);v=[a,el('p',{class:'when'},new Date(p.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})),b,el('a',{class:'back',href:'#'+p.section},p.section==='blog'?'All blog posts':'All research')]}
+  else v=[el('p',{class:'none'},'That post is not here.')]}
+ else if(h==='research'||h==='blog'){t=h==='blog'?'All blog posts':'All research';v=list(t,C.posts.filter(p=>p.section===h))}
+ else if(h==='about'){t='About me';v=art(t,C.about)}
+ else if(h==='faq'){t='FAQ';v=art(t,C.faq)}
+ else v=home();
+ main.replaceChildren(...v);document.title=t?t+' | Alicia Ann Chacko':'Alicia Ann Chacko';
+ for(const a of document.querySelectorAll('nav a'))a.hash.slice(1)===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+addEventListener('hashchange',()=>{$('q').value='';show();scrollTo(0,0);main.focus({preventScroll:true})});
+$('sbtn').onclick=()=>{const f=$('find');f.hidden=!f.hidden;$('sbtn').setAttribute('aria-expanded',!f.hidden);if(f.hidden){$('q').value='';show()}else $('q').focus()};
+$('q').oninput=show;
+$('tbtn').onclick=()=>{const dark=getComputedStyle(root).colorScheme==='dark'||(getComputedStyle(root).colorScheme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches),n=dark?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch{}};
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch{}
+fetch('content.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{C=d;show()}).catch(()=>main.replaceChildren(el('p',{class:'none'},'The posts could not load. Please refresh the page.')));
+}
+</script>
+</body>
+</html>
