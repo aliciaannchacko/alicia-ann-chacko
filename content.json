@@ -1,0 +1,22 @@
+{
+  "tagline": "Research notes and documentation. Neuropsychology, EEG and the sense of self.",
+  "links": [],
+  "about": "I'm Alicia Ann Chacko, a second year MSc Neuropsychology student at Christ (Deemed to be University), Bengaluru.\n\nThe question I keep coming back to is the sense of self. How does it work in a group? Is it different when you are with someone whose ideas match yours, and someone whose ideas don't? I'm also curious about consciousness, and about **peripersonal space**, the space right around the body, which I'm yet to study properly.\n\nMy experience so far is mostly clinical. Now I'm learning the methods I need to ask these questions as research, and EEG (recording the brain's electrical activity from the scalp) is the one I'm on at the moment.\n\nThis site is where I write down what I read, what I work on and what I'm still confused about, roughly every two weeks.",
+  "faq": "**What is this site?**\n\nMy notes on what I'm reading, working on and wondering about. The topic changes with what I'm curious about. Right now a lot of it is EEG. I write it as I learn, so some of it will be basic.\n\n**Can I rely on what you write here?**\n\nUse it as a student's notes, not as a textbook. I name what I read so you can check the source. If you spot a mistake, please tell me.\n\n**Do you write these yourself?**\n\nThe notes, thoughts and mistakes are mine. I speak my notes, Claude (an AI assistant) helps me organise them into a post, and I check each one before it goes up.\n\n**Where did the idea for this site come from?**\n\nFrom Dr. Rahul Venugopal's site, [have_you_met_rahul](https://rahulvenugopal.github.io/haveyoumetrahul/). I liked how simply he documents his work, and the layout here is inspired by his.",
+  "posts": [
+    {
+      "section": "research",
+      "slug": "reading-list",
+      "title": "Reading list",
+      "date": "2026-12-29",
+      "body": "What's on my table right now. Most of it is EEG at the moment. I'm going through these in parts, not cover to cover.\n\n**An Introduction to the Event-Related Potential Technique, Steven J. Luck.** How an ERP experiment works, from the first idea to the statistics. An ERP is the brain's response to one particular event.\n\n**Applied Event-Related Potential Data Analysis, Steven J. Luck.** The practical one, with steps in EEGLAB and ERPLAB, two toolboxes for analysing EEG in MATLAB.\n\n**Practical Approach to Electroencephalography, Mark H. Libenson.** How to describe a wave, how electrodes are paired, and how to catch the waves that didn't come from the brain.\n\n**Rowan's Primer of EEG, Marcuse, Fields and Yoo.** I'm using this mainly for its pictures of artifacts, the blinks, muscle activity and loose electrodes that can pass off as brain activity.\n\n**Analyzing Neural Time Series Data, Mike X Cohen.** For how brain rhythms change over time, and the maths behind it.\n\n**[EEG Odyssey](https://rahulvenugopal.github.io/EEGOdyssey/), Dr. Rahul Venugopal.** A free 20 day course on analysing EEG with Python, from the basics of the language to statistics.\n\nAnd one that isn't about EEG: **Gödel, Escher, Bach, Douglas Hofstadter.** Not finished yet. The ant colony is in there, where no single ant understands anything and yet the colony seems to have a mind."
+    },
+    {
+      "section": "research",
+      "slug": "current-work",
+      "title": "Current work",
+      "date": "2026-12-29",
+      "body": "I'm working on a study about language and ageing: whether the languages we live with have anything to do with how we do as we grow older.\n\nI'm planning to publish it, so the details will come here only after that."
+    }
+  ]
+}
